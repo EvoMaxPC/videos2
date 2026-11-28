@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVO LABS PC • ZuKA — Mejores Jugadas CS2 (Full HD)</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --panel: #111520;
+    --border: rgba(255, 198, 0, 0.28);
+    --gold: #ffc400;
+    --cyan: #00d4ff;
+    --text: #f3f6fc;
+    --muted: #9aa6bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top right, rgba(0,212,255,0.08), transparent 45%),
+                radial-gradient(circle at top left, rgba(255,196,0,0.09), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 20px 24px 36px;
+  }
+  .header {
+    max-width: 1280px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    font-size: 15px;
+    color: var(--gold);
+    background: rgba(255,196,0,0.1);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .brand span { color: var(--text); font-weight: 600; }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ffc400, #ff9900);
+    color: #0b0d13;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(255,196,0,0.28);
+    transition: transform 0.15s ease;
+  }
+  .dl-btn:hover { transform: translateY(-1px); }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .container { grid-template-columns: 1fr; }
+  }
+  .player-wrap {
+    position: relative;
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #000;
+  }
+  .loader-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 11, 16, 0.88);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 10;
+    padding: 24px;
+    text-align: center;
+  }
+  .loader-bar-track {
+    width: min(360px, 80%);
+    height: 8px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+    transition: width 0.15s linear;
+  }
+  .loader-txt { font-size: 14px; font-weight: 700; color: var(--gold); }
+  .meta {
+    margin-top: 16px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .meta h1 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.07);
+    color: #dbe4f5;
+  }
+  .badge.gold { background: rgba(255,196,0,0.16); color: var(--gold); }
+  .badge.cyan { background: rgba(0,212,255,0.14); color: var(--cyan); }
+  .meta p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .chapters {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .chapters h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .ch-list { display: flex; flex-direction: column; gap: 7px; }
+  .ch-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: var(--text);
+    padding: 9px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .ch-btn:hover {
+    background: rgba(255,196,0,0.12);
+    border-color: rgba(255,196,0,0.4);
+  }
+  .ch-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    background: rgba(0,212,255,0.12);
+    padding: 3px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .ch-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">EVO LABS PC <span>• ZuKA // CS2 MIRAGE HIGHLIGHTS</span></div>
+    <a class="dl-btn" id="dlLink" href="https://github.com/EvoMaxPC/videos2/raw/arena/a237a6d1-videos2/mejores_jugadas_youtube.mp4" download="mejores_jugadas_youtube.mp4">⬇ Descargar MP4 Full HD (65 MB)</a>
+  </div>
+  <div class="container">
+    <div>
+      <div class="player-wrap">
+        <div class="loader-overlay" id="loader">
+          <div class="loader-txt" id="loaderTxt">Preparando transmisión Full HD 1080p...</div>
+          <div class="loader-bar-track"><div class="loader-bar-fill" id="loaderBar"></div></div>
+        </div>
+        <video id="vid" controls playsinline preload="metadata">
+          <source id="vidSrc" src="https://raw.githubusercontent.com/EvoMaxPC/videos2/913a434b980a2a765ab4ed67011321d5ffba5851/mejores_jugadas_youtube.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="meta">
+        <div class="badges">
+          <span class="badge gold">1080p FULL HD • 16:9</span>
+          <span class="badge cyan">AUDIO MASTER -14 LUFS</span>
+          <span class="badge">86 KILLS • 1.250 PTS • #1 MVP</span>
+          <span class="badge">i3-1220P • UHD GRAPHICS • 16GB RAM</span>
+        </div>
+        <h1>ZuKA — Mejores Jugadas CS2 Mirage (Edición Profesional YouTube)</h1>
+        <p>Montaje de las mejores rachas y jugadas con Desert Eagle & MP5-SD, con motion graphics eSports, speed-ramps, impactos sincronizados, banda sonora electro-phonk a 140 BPM y cierre en el podio #1 "El Verdugo".</p>
+      </div>
+    </div>
+    <div class="chapters">
+      <h2>Capítulos / Jugadas</h2>
+      <div class="ch-list">
+        <button class="ch-btn" onclick="seekTo(0)"><span class="ch-time">0:00</span><span class="ch-title">Hook + Intro EVO LABS PC</span></button>
+        <button class="ch-btn" onclick="seekTo(4.8)"><span class="ch-time">0:05</span><span class="ch-title">#01 Dominio en Sitio A (4X)</span></button>
+        <button class="ch-btn" onclick="seekTo(13.2)"><span class="ch-time">0:13</span><span class="ch-title">#02 Clutch Imposible a 13 HP</span></button>
+        <button class="ch-btn" onclick="seekTo(18.3)"><span class="ch-time">0:18</span><span class="ch-title">#03 Headshots en Arcos B (4X)</span></button>
+        <button class="ch-btn" onclick="seekTo(24.0)"><span class="ch-time">0:24</span><span class="ch-title">#04 Primer Penta-Kill (5X)</span></button>
+        <button class="ch-btn" onclick="seekTo(31.4)"><span class="ch-time">0:31</span><span class="ch-title">#05 Racha Dorada en Medio</span></button>
+        <button class="ch-btn" onclick="seekTo(41.2)"><span class="ch-time">0:41</span><span class="ch-title">#06 Conector: +1.000 Puntos</span></button>
+        <button class="ch-btn" onclick="seekTo(48.7)"><span class="ch-time">0:49</span><span class="ch-title">#07 Modo Dios: 2.º Penta-Kill</span></button>
+        <button class="ch-btn" onclick="seekTo(57.4)"><span class="ch-time">0:57</span><span class="ch-title">Buzzer-Beater & Podio #1 MVP</span></button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const RAW_MP4 = "https://raw.githubusercontent.com/EvoMaxPC/videos2/913a434b980a2a765ab4ed67011321d5ffba5851/mejores_jugadas_youtube.mp4";
+    const v = document.getElementById("vid");
+    const loader = document.getElementById("loader");
+    const loaderTxt = document.getElementById("loaderTxt");
+    const loaderBar = document.getElementById("loaderBar");
+    let blobLoaded = false;
+
+    function seekTo(sec) {
+      v.currentTime = sec;
+      v.play().catch(() => {});
+    }
+
+    async function fallbackBlobLoad() {
+      if (blobLoaded) return;
+      blobLoaded = true;
+      loader.style.display = "flex";
+      try {
+        const resp = await fetch(RAW_MP4);
+        const total = parseInt(resp.headers.get("Content-Length") || "67951554", 10);
+        const reader = resp.body.getReader();
+        const chunks = [];
+        let received = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          const pct = Math.min(100, Math.round((received / total) * 100));
+          loaderBar.style.width = pct + "%";
+          loaderTxt.textContent = "Cargando video Full HD 1080p: " + pct + "%";
+        }
+        const blob = new Blob(chunks, { type: "video/mp4" });
+        v.src = URL.createObjectURL(blob);
+        loader.style.display = "none";
+      } catch (err) {
+        loaderTxt.textContent = "Error al cargar en navegador. Usá el botón amarillo de arriba para descargarlo directo.";
+      }
+    }
+
+    // Fallback automatic for browsers (like strict Firefox) that block application/octet-stream in <video>
+    v.querySelector("source").addEventListener("error", fallbackBlobLoad);
+    v.addEventListener("error", fallbackBlobLoad);
+  </script>
+</body>
+</html>
